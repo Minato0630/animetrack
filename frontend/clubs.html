@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Clubs</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">AniTrack</div>
+
+<ul>
+<li><a href="home.html">Home</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="watchlist.html">Watchlist</a></li>
+<li><a href="clubs.html">Clubs</a></li>
+<li><a href="analytics.html">Analytics</a></li>
+<button onclick="toggleTheme()">Theme</button>
+</ul>
+
+<div id="authArea"></div>
+
+</nav>
+
+<div class="container">
+
+<h2>Create Club</h2>
+
+<input id="clubName" placeholder="Club name">
+
+<input id="clubDesc" placeholder="Description">
+
+<button onclick="createClub()">Create</button>
+
+<h2>Clubs</h2>
+
+<div id="clubs"></div>
+
+</div>
+<h3>Create Poll</h3>
+
+<input id="pollQuestion" placeholder="Question">
+
+<button onclick="createPoll()">Create Poll</button>
+
+<div id="polls"></div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
