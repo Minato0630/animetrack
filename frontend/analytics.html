@@ -1,43 +1,167 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-<title>Analytics</title>
+<title>Analytics - AniTrack</title>
 <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
 </head>
-
 <body>
 
 <nav class="navbar">
-
-<div class="logo">AniTrack</div>
-
-<ul>
-<li><a href="home.html">Home</a></li>
-<li><a href="dashboard.html">Dashboard</a></li>
-<li><a href="watchlist.html">Watchlist</a></li>
-<li><a href="clubs.html">Clubs</a></li>
-<li><a href="analytics.html">Analytics</a></li>
-<button onclick="toggleTheme()">Theme</button>
-</ul>
-
-<div id="authArea"></div>
-
+  <div class="logo">AniTrack</div>
+  <ul>
+    <!-- Injected by loadNavbar() -->
+  </ul>
+  <div id="authArea" class="auth-area"></div>
 </nav>
 
 <div class="container">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+    <div>
+      <h2 style="color: var(--accent); margin-bottom: 10px;">Scout Intel Analytics</h2>
+      <p style="color: var(--text-muted);">A comprehensive breakdown of your gathered intelligence and watched data.</p>
+    </div>
+  </div>
 
-<h2>Analytics</h2>
+  <div class="stats-grid" style="margin-bottom: 40px;">
+    <div class="card" style="text-align: center; border-color: var(--accent);">
+      <div style="font-size: 36px; font-weight: bold; color: var(--accent); margin-bottom: 5px;" id="totalAnime">0</div>
+      <div style="color: var(--text-muted); font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Total Shows Tracked</div>
+    </div>
+    
+    <div class="card" style="text-align: center; border-color: var(--accent);">
+      <div style="font-size: 36px; font-weight: bold; color: var(--accent); margin-bottom: 5px;" id="episodesWatched">0</div>
+      <div style="color: var(--text-muted); font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Total Episodes Watched</div>
+    </div>
+    
+    <div class="card" style="text-align: center; border-color: var(--accent);">
+      <div style="font-size: 36px; font-weight: bold; color: var(--accent); margin-bottom: 5px;" id="finishedAnime">0</div>
+      <div style="color: var(--text-muted); font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Finished Shows</div>
+    </div>
+    
+    <div class="card" style="text-align: center; border-color: var(--accent);">
+      <div style="font-size: 36px; font-weight: bold; color: var(--accent); margin-bottom: 5px;" id="avgCompletion">0%</div>
+      <div style="color: var(--text-muted); font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Average Completion</div>
+    </div>
+  </div>
 
-<p>Total Anime: <span id="totalAnime">0</span></p>
+  <div class="card" style="margin-bottom: 40px;">
+    <h3 style="color: var(--accent); margin-bottom: 25px;">Watchlist Distribution</h3>
+    
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      
+      <div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span>Watching (<span id="countWatching">0</span>)</span>
+          <span id="pctWatching" style="color: var(--text-muted);">0%</span>
+        </div>
+        <div style="width: 100%; height: 10px; background: rgba(0,0,0,0.4); border-radius: 5px; overflow: hidden;">
+          <div id="barWatching" style="height: 100%; background: #4caf50; width: 0%; transition: width 1s ease;"></div>
+        </div>
+      </div>
+      
+      <div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span>Completed (<span id="countCompleted">0</span>)</span>
+          <span id="pctCompleted" style="color: var(--text-muted);">0%</span>
+        </div>
+        <div style="width: 100%; height: 10px; background: rgba(0,0,0,0.4); border-radius: 5px; overflow: hidden;">
+          <div id="barCompleted" style="height: 100%; background: var(--accent); width: 0%; transition: width 1s ease;"></div>
+        </div>
+      </div>
+      
+      <div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span>Planning (<span id="countPlanning">0</span>)</span>
+          <span id="pctPlanning" style="color: var(--text-muted);">0%</span>
+        </div>
+        <div style="width: 100%; height: 10px; background: rgba(0,0,0,0.4); border-radius: 5px; overflow: hidden;">
+          <div id="barPlanning" style="height: 100%; background: #2196f3; width: 0%; transition: width 1s ease;"></div>
+        </div>
+      </div>
+      
+      <div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+          <span>Dropped/On Hold (<span id="countDropped">0</span>)</span>
+          <span id="pctDropped" style="color: var(--text-muted);">0%</span>
+        </div>
+        <div style="width: 100%; height: 10px; background: rgba(0,0,0,0.4); border-radius: 5px; overflow: hidden;">
+          <div id="barDropped" style="height: 100%; background: #f44336; width: 0%; transition: width 1s ease;"></div>
+        </div>
+      </div>
 
-<p>Finished Anime: <span id="finishedAnime">0</span></p>
+    </div>
+  </div>
 
-<p>Total Episodes Watched: <span id="episodesWatched">0</span></p>
 </div>
 
 <script src="js/app.js"></script>
+<script>
+  // Override loadAnalytics locally for a richer dashboard without touching app.js
+  async function loadAnalyticsDetailed() {
+    const user = localStorage.getItem("userEmail");
+    if(!user) return window.location.href = "login.html";
 
+    try {
+      const res = await fetch(API + "/watchlist/" + user);
+      const list = await res.json();
 
+      let totalAnime = list.length;
+      let finished = 0;
+      let episodesWatched = 0;
+      let totalPossibleEpisodes = 0;
+
+      let counts = { Watching: 0, Completed: 0, Planning: 0, Dropped: 0 };
+
+      list.forEach(a => {
+        episodesWatched += (a.watched || 0);
+        totalPossibleEpisodes += (a.episodes || 0);
+
+        if(a.status === "Completed") {
+          finished++;
+          counts.Completed++;
+        } else if(a.status === "Watching") {
+          counts.Watching++;
+        } else if(a.status === "Planning") {
+          counts.Planning++;
+        } else {
+          counts.Dropped++; // Includes "On Hold" and "Dropped"
+        }
+      });
+
+      // Update Top Stats
+      const formatNum = (num) => {
+          let current = 0;
+          return current; // animate later
+      }
+      document.getElementById("totalAnime").innerText = totalAnime;
+      document.getElementById("episodesWatched").innerText = episodesWatched;
+      document.getElementById("finishedAnime").innerText = finished;
+
+      let avgComp = totalPossibleEpisodes === 0 ? 0 : Math.round((episodesWatched / totalPossibleEpisodes) * 100);
+      document.getElementById("avgCompletion").innerText = avgComp + "%";
+
+      // Update Distribution Bars
+      if(totalAnime > 0) {
+        const statuses = ['Watching', 'Completed', 'Planning', 'Dropped'];
+        statuses.forEach(s => {
+          const pct = Math.round((counts[s] / totalAnime) * 100);
+          document.getElementById(`count${s}`).innerText = counts[s];
+          document.getElementById(`pct${s}`).innerText = pct + "%";
+          // Trigger animation
+          setTimeout(() => {
+              document.getElementById(`bar${s}`).style.width = pct + "%";
+          }, 100);
+        });
+      }
+
+    } catch(err) {
+      console.error(err);
+    }
+  }
+
+  // Delay slightly to let app.js loadNavbar run
+  setTimeout(loadAnalyticsDetailed, 100);
+</script>
 </body>
 </html>

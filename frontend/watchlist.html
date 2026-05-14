@@ -1,48 +1,39 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-<title>Watchlist</title>
+<title>Watchlist - AniTrack</title>
 <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
 </head>
-
 <body>
 
 <nav class="navbar">
-
-<div class="logo">AniTrack</div>
-
-<ul>
-<li><a href="home.html">Home</a></li>
-<li><a href="dashboard.html">Dashboard</a></li>
-<li><a href="watchlist.html">Watchlist</a></li>
-<li><a href="clubs.html">Clubs</a></li>
-<li><a href="analytics.html">Analytics</a></li>
-<button onclick="toggleTheme()">Theme</button>
-</ul>
-
-<div id="authArea"></div>
-
+  <div class="logo">AniTrack</div>
+  <ul>
+    <!-- Injected by loadNavbar() -->
+  </ul>
+  <div id="authArea" class="auth-area"></div>
 </nav>
-<div class="menu">
 
-<button onclick="filterStatus('All')">All</button>
-<button onclick="filterStatus('Watching')">Watching</button>
-<button onclick="filterStatus('Completed')">Completed</button>
-<button onclick="filterStatus('On Hold')">On Hold</button>
-<button onclick="filterStatus('Dropped')">Dropped</button>
-<button onclick="filterStatus('Plan to Watch')">Plan</button>
-
-</div>
 <div class="container">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <div>
+      <h2>My Watchlist</h2>
+      <p style="color: var(--text-muted);">Keep track of the intel you are gathering.</p>
+    </div>
+    <button class="btn-outline" onclick="shareWatchlist()">Share List</button>
+  </div>
 
-<h2>Your Watchlist</h2>
+  <div class="search-container" style="justify-content: flex-start; max-width: 600px;">
+    <button class="btn-outline" onclick="filterStatus('All')">All</button>
+    <button class="btn-outline" onclick="filterStatus('Watching')">Watching</button>
+    <button class="btn-outline" onclick="filterStatus('Completed')">Completed</button>
+    <button class="btn-outline" onclick="filterStatus('Planning')">Planning</button>
+  </div>
 
-<div id="watchlistGrid" class="grid"></div>
-
+  <div id="watchlistGrid" class="grid"></div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="js/app.js"></script>
 
+<script src="js/app.js"></script>
 </body>
 </html>

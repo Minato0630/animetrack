@@ -39,7 +39,7 @@ router.post("/register", async(req,res)=>{
 
 /* LOGIN */
 
-router.post("/login", async(req,res)=>{
+ router.post("/login", async(req,res)=>{
 
  const {email,password} = req.body;
 
@@ -53,8 +53,43 @@ router.post("/login", async(req,res)=>{
 
  const token = jwt.sign({id:user._id},SECRET);
 
- res.json({token});
+ res.json({token, name: user.name});
 
+});
+/* GET PROFILE */
+router.get("/profile/:email", async(req, res) => {
+  try {
+    const user = await User.findOne({ email: req.params.email });
+    if (!user) return res.json({ msg: "User not found" });
+    res.json({
+      name: user.name,
+      email: user.email,
+      avatar: user.avatar,
+      bio: user.bio,
+      favouriteAnime: user.favouriteAnime
+    });
+  } catch (err) {
+    res.status(500).json(err);
+  }
+});
+
+/* UPDATE PROFILE */
+router.put("/profile", async(req, res) => {
+  try {
+    const { email, name, avatar, bio, favouriteAnime } = req.body;
+    const user = await User.findOne({ email });
+    if (!user) return res.json({ msg: "User not found" });
+    
+    if (name !== undefined) user.name = name;
+    if (avatar !== undefined) user.avatar = avatar;
+    if (bio !== undefined) user.bio = bio;
+    if (favouriteAnime !== undefined) user.favouriteAnime = favouriteAnime;
+    
+    await user.save();
+    res.json({ msg: "Profile updated successfully", name: user.name });
+  } catch (err) {
+    res.status(500).json(err);
+  }
 });
 
 module.exports = router;

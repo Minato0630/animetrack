@@ -9,7 +9,7 @@ router.post("/add", async (req, res) => {
 
 try {
 
-const { user, showId, title, image, episodes } = req.body;
+const { user, showId, title, image, episodes, status } = req.body;
 
 /* prevent duplicate */
 
@@ -26,7 +26,7 @@ title,
 image,
 episodes,
 watched: 0,
-status: "Watching"
+status: status || "Watching"
 });
 
 await item.save();

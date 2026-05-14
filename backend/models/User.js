@@ -6,6 +6,9 @@ const userSchema = new mongoose.Schema({
  email:String,
  password:String,
  role:{type:String,default:"user"},
+ avatar: { type: String, default: "" },
+ bio: { type: String, default: "" },
+ favouriteAnime: { type: String, default: "" },
  watchlist:[String],
  joinedClubs:[String]
 

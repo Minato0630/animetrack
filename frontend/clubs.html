@@ -1,54 +1,34 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-<title>Clubs</title>
+<title>Clubs - AniTrack</title>
 <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
 </head>
-
 <body>
 
 <nav class="navbar">
-
-<div class="logo">AniTrack</div>
-
-<ul>
-<li><a href="home.html">Home</a></li>
-<li><a href="dashboard.html">Dashboard</a></li>
-<li><a href="watchlist.html">Watchlist</a></li>
-<li><a href="clubs.html">Clubs</a></li>
-<li><a href="analytics.html">Analytics</a></li>
-<button onclick="toggleTheme()">Theme</button>
-</ul>
-
-<div id="authArea"></div>
-
+  <div class="logo">AniTrack</div>
+  <ul>
+    <!-- Injected by loadNavbar() -->
+  </ul>
+  <div id="authArea" class="auth-area"></div>
 </nav>
 
 <div class="container">
+  <h2>Regiment Intel (Clubs)</h2>
+  
+  <div class="form-container" style="background: var(--card-bg); border-radius: 12px; padding: 30px; margin-bottom: 40px; border: 1px solid var(--glass-border);">
+    <h3 style="margin-bottom: 20px; color: var(--accent);">Create a New Squad</h3>
+    <input type="text" id="clubName" placeholder="Squad Name" style="width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: var(--text-main);">
+    <textarea id="clubDesc" placeholder="Squad Mission / Description" style="width: 100%; height: 80px; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: var(--text-main);"></textarea>
+    <button onclick="createClub()" style="width: 100%; padding: 12px; font-size: 16px;">Form Squad</button>
+  </div>
 
-<h2>Create Club</h2>
-
-<input id="clubName" placeholder="Club name">
-
-<input id="clubDesc" placeholder="Description">
-
-<button onclick="createClub()">Create</button>
-
-<h2>Clubs</h2>
-
-<div id="clubs"></div>
-
+  <h3 style="margin-bottom: 20px;">Active Squads</h3>
+  <div id="clubs" class="club-grid"></div>
 </div>
-<h3>Create Poll</h3>
-
-<input id="pollQuestion" placeholder="Question">
-
-<button onclick="createPoll()">Create Poll</button>
-
-<div id="polls"></div>
 
 <script src="js/app.js"></script>
-
 </body>
 </html>

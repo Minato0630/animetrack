@@ -1,122 +1,257 @@
 [
-{
-"title":"Attack on Titan",
-"image":"https://cdn.myanimelist.net/images/anime/10/47347.jpg",
-"episodes":75,
-"createdBy":"system"
-},
-{
-"title":"Demon Slayer",
-"image":"https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
-"episodes":44,
-"createdBy":"system"
-},
-{
-"title":"Naruto",
-"image":"https://cdn.myanimelist.net/images/anime/13/17405.jpg",
-"episodes":220,
-"createdBy":"system"
-},
-{
-"title":"Naruto Shippuden",
-"image":"https://cdn.myanimelist.net/images/anime/5/17407.jpg",
-"episodes":500,
-"createdBy":"system"
-},
-{
-"title":"Jujutsu Kaisen",
-"image":"https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
-"episodes":48,
-"createdBy":"system"
-},
-{
-"title":"One Piece",
-"image":"https://cdn.myanimelist.net/images/anime/6/73245.jpg",
-"episodes":1100,
-"createdBy":"system"
-},
-{
-"title":"Death Note",
-"image":"https://cdn.myanimelist.net/images/anime/9/9453.jpg",
-"episodes":37,
-"createdBy":"system"
-},
-{
-"title":"Fullmetal Alchemist Brotherhood",
-"image":"https://cdn.myanimelist.net/images/anime/1223/96541.jpg",
-"episodes":64,
-"createdBy":"system"
-},
-{
-"title":"Tokyo Ghoul",
-"image":"https://cdn.myanimelist.net/images/anime/5/64449.jpg",
-"episodes":48,
-"createdBy":"system"
-},
-{
-"title":"My Hero Academia",
-"image":"https://cdn.myanimelist.net/images/anime/10/78745.jpg",
-"episodes":138,
-"createdBy":"system"
-},
-{
-"title":"Hunter x Hunter",
-"image":"https://cdn.myanimelist.net/images/anime/1337/99013.jpg",
-"episodes":148,
-"createdBy":"system"
-},
-{
-"title":"Bleach",
-"image":"https://cdn.myanimelist.net/images/anime/3/40451.jpg",
-"episodes":366,
-"createdBy":"system"
-},
-{
-"title":"Dragon Ball Z",
-"image":"https://cdn.myanimelist.net/images/anime/6/20936.jpg",
-"episodes":291,
-"createdBy":"system"
-},
-{
-"title":"Dragon Ball Super",
-"image":"https://cdn.myanimelist.net/images/anime/7/74606.jpg",
-"episodes":131,
-"createdBy":"system"
-},
-{
-"title":"Chainsaw Man",
-"image":"https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
-"episodes":12,
-"createdBy":"system"
-},
-{
-"title":"Spy x Family",
-"image":"https://cdn.myanimelist.net/images/anime/1441/122795.jpg",
-"episodes":25,
-"createdBy":"system"
-},
-{
-"title":"Black Clover",
-"image":"https://cdn.myanimelist.net/images/anime/2/88336.jpg",
-"episodes":170,
-"createdBy":"system"
-},
-{
-"title":"Sword Art Online",
-"image":"https://cdn.myanimelist.net/images/anime/11/39717.jpg",
-"episodes":96,
-"createdBy":"system"
-},
-{
-"title":"Re:Zero",
-"image":"https://cdn.myanimelist.net/images/anime/11/79410.jpg",
-"episodes":50,
-"createdBy":"system"
-},
-{
-"title":"Steins Gate",
-"image":"https://cdn.myanimelist.net/images/anime/5/73199.jpg",
-"episodes":24,
-"createdBy":"system"
-}
+  {
+    "title": "Attack on Titan",
+    "image": "https://media.kitsu.app/anime/poster_images/7442/original.jpg",
+    "episodes": 75
+  },
+  {
+    "title": "Demon Slayer",
+    "image": "https://media.kitsu.app/anime/poster_images/41370/original.jpg",
+    "episodes": 44
+  },
+  {
+    "title": "Jujutsu Kaisen",
+    "image": "https://media.kitsu.app/anime/42765/poster_image/5f099d83883544fc6200be91706d70e0.jpg",
+    "episodes": 48
+  },
+  {
+    "title": "Solo Leveling",
+    "image": "https://media.kitsu.app/anime/46231/poster_image/63b0009b44fcba44e86701d7c30c93d5.png",
+    "episodes": 12
+  },
+  {
+    "title": "Frieren: Beyond Journey's End",
+    "image": "https://media.kitsu.app/anime/46474/poster_image/99d7df09d8cb9360b1e02825372ce612.jpg",
+    "episodes": 28
+  },
+  {
+    "title": "Kaiju No. 8",
+    "image": "https://media.kitsu.app/anime/46300/poster_image/c8a7d985608494c388e9aa1a5fa66428.jpg",
+    "episodes": 12
+  },
+  {
+    "title": "Mashle: Magic and Muscles",
+    "image": "https://media.kitsu.app/anime/46229/poster_image/81f7fc1e3626e00e6a8dfe139e656fc0.jpg",
+    "episodes": 24
+  },
+  {
+    "title": "One Piece",
+    "image": "https://media.kitsu.app/anime/poster_images/12/original.png",
+    "episodes": 1100
+  },
+  {
+    "title": "Death Note",
+    "image": "https://media.kitsu.app/anime/poster_images/1376/original.png",
+    "episodes": 37
+  },
+  {
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "image": "https://media.kitsu.app/anime/poster_images/3936/original.png",
+    "episodes": 64
+  },
+  {
+    "title": "My Hero Academia",
+    "image": "https://media.kitsu.app/anime/poster_images/11469/original.png",
+    "episodes": 138
+  },
+  {
+    "title": "Hunter x Hunter",
+    "image": "https://media.kitsu.app/anime/poster_images/6448/original.png",
+    "episodes": 148
+  },
+  {
+    "title": "Chainsaw Man",
+    "image": "https://media.kitsu.app/anime/43806/poster_image/cefec27a530ff9faac1b2fc238acad13.jpg",
+    "episodes": 12
+  },
+  {
+    "title": "Spy x Family",
+    "image": "https://media.kitsu.app/anime/45398/poster_image/cc0bbc0dd2a123fb79b041078fce6f89.jpg",
+    "episodes": 25
+  },
+  {
+    "title": "Oshi no Ko",
+    "image": "https://media.kitsu.app/anime/46170/poster_image/69740efb4ce6d03bf1e8cee121ff77f8.jpg",
+    "episodes": 11
+  },
+  {
+    "title": "Blue Lock",
+    "image": "https://media.kitsu.app/anime/44973/poster_image/84ee75dbae67c4817c2bb4b9943fe90c.png",
+    "episodes": 24
+  },
+  {
+    "title": "Wind Breaker",
+    "image": "https://media.kitsu.app/anime/47271/poster_image/ad0d50c633078c0d2df0bcecf6844836.jpg",
+    "episodes": 13
+  },
+  {
+    "title": "Black Clover",
+    "image": "https://media.kitsu.app/anime/poster_images/13209/original.png",
+    "episodes": 170
+  },
+  {
+    "title": "Sword Art Online",
+    "image": "https://media.kitsu.app/anime/poster_images/6589/original.png",
+    "episodes": 96
+  },
+  {
+    "title": "Steins;Gate",
+    "image": "https://media.kitsu.app/anime/poster_images/5646/original.jpg",
+    "episodes": 24
+  },
+  {
+    "title": "Vinland Saga",
+    "image": "https://media.kitsu.app/anime/poster_images/41084/original.jpg",
+    "episodes": 48
+  },
+  {
+    "title": "Cyberpunk: Edgerunners",
+    "image": "https://media.kitsu.app/anime/43248/poster_image/15bde2e7e34cfe1df761535a69faffb8.png",
+    "episodes": 10
+  },
+  {
+    "title": "Naruto",
+    "image": "https://media.kitsu.app/anime/poster_images/1555/original.jpg",
+    "episodes": 220
+  },
+  {
+    "title": "Naruto Shippuden",
+    "image": "https://media.kitsu.app/anime/poster_images/1555/original.jpg",
+    "episodes": 500
+  },
+  {
+    "title": "Bleach",
+    "image": "https://media.kitsu.app/anime/poster_images/244/original.jpg",
+    "episodes": 366
+  },
+  {
+    "title": "Dragon Ball Z",
+    "image": "https://media.kitsu.app/anime/720/poster_image/905a5906c43d2123fa3ec081be85ebba.png",
+    "episodes": 291
+  },
+  {
+    "title": "Dragon Ball Super",
+    "image": "https://media.kitsu.app/anime/poster_images/10879/original.jpg",
+    "episodes": 131
+  },
+  {
+    "title": "Re:Zero",
+    "image": "https://media.kitsu.app/anime/poster_images/11209/original.jpg",
+    "episodes": 50
+  },
+  {
+    "title": "Haikyuu!!",
+    "image": "https://media.kitsu.app/anime/poster_images/8133/original.jpg",
+    "episodes": 85
+  },
+  {
+    "title": "Mob Psycho 100",
+    "image": "https://media.kitsu.app/anime/11578/poster_image/eb491c185d46b275e17fb82204d9a53b.jpg",
+    "episodes": 37
+  },
+  {
+    "title": "One Punch Man",
+    "image": "https://media.kitsu.app/anime/poster_images/10740/original.jpg",
+    "episodes": 24
+  },
+  {
+    "title": "Tokyo Ghoul",
+    "image": "https://media.kitsu.app/anime/poster_images/8271/original.jpg",
+    "episodes": 48
+  },
+  {
+    "title": "Cowboy Bebop",
+    "image": "https://media.kitsu.app/anime/poster_images/1/original.jpg",
+    "episodes": 26
+  },
+  {
+    "title": "Neon Genesis Evangelion",
+    "image": "https://media.kitsu.app/anime/21/poster_image/077bf97dfb04853975a6e85694b861f4.jpg",
+    "episodes": 26
+  },
+  {
+    "title": "Code Geass",
+    "image": "https://media.kitsu.app/anime/poster_images/1415/original.png",
+    "episodes": 50
+  },
+  {
+    "title": "JoJo's Bizarre Adventure",
+    "image": "https://media.kitsu.app/anime/7158/poster_image/86c1aa856e619b058a9dd008f83440ce.jpg",
+    "episodes": 152
+  },
+  {
+    "title": "No Game No Life",
+    "image": "https://media.kitsu.app/anime/poster_images/7880/original.jpg",
+    "episodes": 12
+  },
+  {
+    "title": "Your Lie in April",
+    "image": "https://media.kitsu.app/anime/poster_images/8403/original.jpg",
+    "episodes": 22
+  },
+  {
+    "title": "Erased",
+    "image": "https://media.kitsu.app/anime/poster_images/11110/original.png",
+    "episodes": 12
+  },
+  {
+    "title": "The Promised Neverland",
+    "image": "https://media.kitsu.app/anime/poster_images/41312/original.jpg",
+    "episodes": 23
+  },
+  {
+    "title": "Dr. Stone",
+    "image": "https://media.kitsu.app/anime/poster_images/42080/original.jpg",
+    "episodes": 35
+  },
+  {
+    "title": "Fire Force",
+    "image": "https://media.kitsu.app/anime/poster_images/42068/original.jpg",
+    "episodes": 48
+  },
+  {
+    "title": "Mushoku Tensei: Jobless Reincarnation",
+    "image": "https://media.kitsu.app/anime/42323/poster_image/f04fc56cc33155d892b94d4e42af077e.jpg",
+    "episodes": 23
+  },
+  {
+    "title": "That Time I Got Reincarnated as a Slime",
+    "image": "https://media.kitsu.app/anime/poster_images/41024/original.jpg",
+    "episodes": 48
+  },
+  {
+    "title": "Overlord",
+    "image": "https://media.kitsu.app/anime/poster_images/9965/original.jpg",
+    "episodes": 52
+  },
+  {
+    "title": "The Rising of the Shield Hero",
+    "image": "https://media.kitsu.app/anime/poster_images/13593/original.jpg",
+    "episodes": 25
+  },
+  {
+    "title": "Konosuba",
+    "image": "https://media.kitsu.app/anime/poster_images/10941/original.jpg",
+    "episodes": 20
+  },
+  {
+    "title": "Akame ga Kill!",
+    "image": "https://media.kitsu.app/anime/poster_images/8270/original.png",
+    "episodes": 24
+  },
+  {
+    "title": "Seven Deadly Sins",
+    "image": "https://media.kitsu.app/anime/poster_images/8699/original.jpg",
+    "episodes": 24
+  },
+  {
+    "title": "Fairy Tail",
+    "image": "https://media.kitsu.app/anime/poster_images/13658/original.jpg",
+    "episodes": 328
+  },
+  {
+    "title": "Tokyo Revengers",
+    "image": "https://media.kitsu.app/anime/poster_images/43321/original.jpg",
+    "episodes": 24
+  }
 ]

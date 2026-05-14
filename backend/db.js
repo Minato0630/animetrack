@@ -2,7 +2,7 @@ const mongoose = require("mongoose")
 
 const connectDB = async () => {
  try{
-  await mongoose.connect("mongodb://127.0.0.1:27017/anitrack")
+  await mongoose.connect("mongodb+srv://pandiyagokul_db_user:anitrack%40123@cluster0.egvlwdy.mongodb.net/anitrack")
   console.log("MongoDB Connected")
  }
  catch(err){

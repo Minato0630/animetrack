@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Discuss - AniTrack</title>
+<link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">AniTrack</div>
+  <ul>
+    <!-- Injected by loadNavbar() -->
+  </ul>
+  <div id="authArea" class="auth-area"></div>
+</nav>
+
+<div class="container">
+  <a href="#" onclick="history.back(); return false;" class="details-back" style="color: var(--accent); margin-bottom: 20px; display: inline-block; font-weight: 600;">&larr; Back to Details</a>
+  
+  <div class="card" style="margin-bottom: 40px; border-color: var(--accent);">
+    <h3 style="color: var(--accent);">Anime Discussion Thread</h3>
+    <p style="color: var(--text-muted); margin-top: 10px;">Share your thoughts and theories with the community.</p>
+  </div>
+  
+  <h3 style="margin-bottom: 20px;">Replies</h3>
+  
+  <div id="discussList">
+    <!-- Rendered by JS -->
+    <div class="empty-state" style="margin-bottom: 40px;">
+      <div style="font-size: 48px; margin-bottom: 15px;">💬</div>
+      <p>Loading replies...</p>
+    </div>
+  </div>
+  
+  <div class="card" style="margin-top: 40px;">
+    <h3 style="margin-bottom: 15px; color: var(--accent);">Add a Reply</h3>
+    <textarea id="discussInput" placeholder="Write your reply..." style="width: 100%; height: 100px; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white; margin-bottom: 15px;"></textarea>
+    <div style="display: flex; justify-content: flex-end;">
+      <button class="btn-primary" onclick="postDiscussReply()">Post Reply</button>
+    </div>
+  </div>
+  
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  async function loadDiscussion() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+    const container = document.getElementById("discussList");
+    if(!id || !container) return;
+
+    try {
+        const res = await fetch(API + "/reviews/" + id);
+        const reviews = await res.json();
+        
+        if(reviews.length === 0) {
+            container.innerHTML = `
+            <div class="empty-state" style="margin-bottom: 40px;">
+              <div style="font-size: 48px; margin-bottom: 15px;">💬</div>
+              <p>No replies yet. Be the first!</p>
+            </div>`;
+            return;
+        }
+
+        container.innerHTML = reviews.map(r => `
+            <div class="reply-card">
+                <h4 style="color: var(--accent); margin-bottom: 5px;">@${r.user.split('@')[0]}</h4>
+                <div class="meta" style="color: var(--text-muted); font-size: 12px; margin-bottom: 10px;">Rating: ${r.rating || 5}/5</div>
+                <p style="line-height: 1.5;">${r.comment}</p>
+            </div>
+        `).join('');
+        
+    } catch(err) {
+        console.error(err);
+    }
+  }
+
+  async function postDiscussReply() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+    if(!id) return;
+    
+    const user = localStorage.getItem("userEmail");
+    if(!user){
+        alert("Please login to submit a reply");
+        return window.location.href = "login.html";
+    }
+
+    const textInput = document.getElementById("discussInput");
+    if(!textInput || !textInput.value) {
+        return alert("Please write a reply first.");
+    }
+
+    try {
+      await fetch(API + "/reviews/add", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({
+              showId: id,
+              user: localStorage.getItem("userEmail"),
+              rating: 5,
+              comment: textInput.value
+          })
+      });
+      textInput.value = "";
+      loadDiscussion();
+    } catch(err) {
+      alert("Error posting reply");
+    }
+  }
+
+  loadDiscussion();
+</script>
+</body>
+</html>

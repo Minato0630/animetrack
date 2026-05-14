@@ -34,4 +34,14 @@ res.json(shows);
 
 });
 
+/* GET SINGLE ANIME */
+router.get("/:id", async(req,res)=>{
+  try{
+    const show = await Show.findById(req.params.id);
+    res.json(show);
+  }catch(err){
+    res.status(500).json(err);
+  }
+});
+
 module.exports = router;

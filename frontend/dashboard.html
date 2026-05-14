@@ -1,45 +1,87 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-<title>Dashboard</title>
+<title>Admin Dashboard - AniTrack</title>
 <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
 </head>
-
 <body>
 
 <nav class="navbar">
-
-<div class="logo">AniTrack</div>
-
-<ul>
-<li><a href="home.html">Home</a></li>
-<li><a href="dashboard.html">Dashboard</a></li>
-<li><a href="watchlist.html">Watchlist</a></li>
-<li><a href="clubs.html">Clubs</a></li>
-<li><a href="analytics.html">Analytics</a></li>
-<button onclick="toggleTheme()">Theme</button>
-</ul>
-
-<div id="authArea"></div>
-
+  <div class="logo">AniTrack</div>
+  <ul>
+    <!-- Injected by loadNavbar() -->
+  </ul>
+  <div id="authArea" class="auth-area"></div>
 </nav>
 
 <div class="container">
+  <h2>Admin Intel Dashboard</h2>
+  
+  <div class="card" style="margin-bottom: 30px;">
+    <h3 style="color: var(--accent); margin-bottom: 15px;">Add New Show</h3>
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+      <input type="text" id="animeTitle" placeholder="Anime Title" style="padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: var(--text-main);">
+      <input type="text" id="animeImage" placeholder="Image URL" style="padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: var(--text-main);">
+      <input type="number" id="animeEpisodes" placeholder="Total Episodes" style="padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: var(--text-main);">
+      <button onclick="addAnime()" class="btn-primary" style="margin-top: 5px;">Add Anime</button>
+    </div>
+  </div>
 
-<h2>Add Anime</h2>
+  <div class="card" style="margin-bottom: 30px;">
+    <h3 style="color: var(--accent); margin-bottom: 15px;">Delete Show</h3>
+    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+      <input type="text" id="deleteShowName" placeholder="Enter Exact Anime Name" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: var(--text-main);">
+      <button onclick="deleteShowByName()" class="btn-primary" style="background: var(--danger); box-shadow: none;">Delete Show</button>
+    </div>
+  </div>
 
-<input id="animeTitle" placeholder="Anime name">
-
-<input id="animeImage" placeholder="Image URL">
-
-<input id="animeEpisodes" placeholder="Episodes">
-
-<button onclick="addAnime()">Add Anime</button>
-
+  <div class="card" style="margin-bottom: 30px;">
+    <h3 style="color: var(--accent); margin-bottom: 15px;">Delete Club</h3>
+    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+      <input type="text" id="deleteClubName" placeholder="Enter Exact Club Name" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: var(--text-main);">
+      <button onclick="deleteClubByName()" class="btn-primary" style="background: var(--danger); box-shadow: none;">Delete Club</button>
+    </div>
+  </div>
 </div>
 
 <script src="js/app.js"></script>
+<script>
+  if(localStorage.getItem('userEmail') !== 'admin@gmail.com') {
+    window.location.href = 'home.html';
+  }
 
+  async function deleteShowByName() {
+    const name = document.getElementById("deleteShowName").value.trim();
+    if(!name) return alert("Enter Anime Name");
+    try {
+      const res = await fetch(`${API}/admin/show/name/${encodeURIComponent(name)}`, {
+        method: "DELETE",
+        headers: { "Authorization": "Bearer " + localStorage.getItem("token") }
+      });
+      const data = await res.json();
+      alert(data.msg || "Action completed");
+      document.getElementById("deleteShowName").value = "";
+    } catch(e) {
+      alert("Error: " + e.message);
+    }
+  }
+
+  async function deleteClubByName() {
+    const name = document.getElementById("deleteClubName").value.trim();
+    if(!name) return alert("Enter Club Name");
+    try {
+      const res = await fetch(`${API}/admin/club/name/${encodeURIComponent(name)}`, {
+        method: "DELETE",
+        headers: { "Authorization": "Bearer " + localStorage.getItem("token") }
+      });
+      const data = await res.json();
+      alert(data.msg || "Action completed");
+      document.getElementById("deleteClubName").value = "";
+    } catch(e) {
+      alert("Error: " + e.message);
+    }
+  }
+</script>
 </body>
 </html>

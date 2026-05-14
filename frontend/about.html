@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About Project - AniTrack</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.about-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(10px);
+}
+.about-container h2 {
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+.about-section {
+    margin-bottom: 30px;
+}
+.about-section h3 {
+    font-size: 22px;
+    color: var(--text-main);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.about-section p, .about-section ul {
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+.about-section ul {
+    list-style-type: disc;
+    margin-left: 20px;
+}
+.about-section li {
+    margin-bottom: 8px;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+<div class="logo">AniTrack</div>
+<ul>
+<li><a href="home.html">Home</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="watchlist.html">Watchlist</a></li>
+<li><a href="clubs.html">Clubs</a></li>
+<li><a href="analytics.html">Analytics</a></li>
+<li><a href="about.html">About Project</a></li>
+<button class="theme-toggle" onclick="toggleTheme()">Theme</button>
+</ul>
+<div id="authArea"></div>
+</nav>
+
+<div class="about-container">
+    <h2>Capstone Project Documentation</h2>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">
+        This page contains all the necessary project details required for the LaunchED Capstone Project Submission. You can use this page as a reference during your Project Demonstration Video.
+    </p>
+
+    <div class="about-section">
+        <h3>1. Project Title & Overview</h3>
+        <p><strong>Title:</strong> AniTrack - A Modern Anime Tracking Platform</p>
+        <p><strong>Overview:</strong> A comprehensive, full-stack web application designed to help anime enthusiasts track their watch progress, discover new shows, and engage with community clubs using a premium, glassmorphism UI.</p>
+    </div>
+
+    <div class="about-section">
+        <h3>2. Problem Statement</h3>
+        <p>Anime fans often struggle to keep track of the numerous shows they watch, their episode progress, and finding active communities of similar interests. Existing platforms can be cluttered, confusing, and lack a modern, seamless user experience. There is a need for a sleek, centralized dashboard that handles tracking and community engagement effortlessly.</p>
+    </div>
+
+    <div class="about-section">
+        <h3>3. Tools & Technologies Used</h3>
+        <ul>
+            <li><strong>Frontend:</strong> HTML5, CSS3 (Modern Glassmorphism UI, Flexbox, Grid), Vanilla JavaScript (ES6+).</li>
+            <li><strong>Backend:</strong> Node.js, Express.js.</li>
+            <li><strong>Database:</strong> MongoDB (Mongoose ODM).</li>
+            <li><strong>Authentication:</strong> JSON Web Tokens (JWT), bcryptjs for password hashing.</li>
+        </ul>
+    </div>
+
+    <div class="about-section">
+        <h3>4. Architecture / Workflow</h3>
+        <p>The application follows a Client-Server Architecture:</p>
+        <ul>
+            <li><strong>Client:</strong> The frontend is built with static HTML/CSS/JS files, keeping it extremely fast and lightweight. It makes asynchronous REST API calls using the `fetch` API.</li>
+            <li><strong>Server:</strong> An Express.js REST API handles routing, business logic, and authentication.</li>
+            <li><strong>Database:</strong> MongoDB stores structured documents for Users, Shows, Watchlists, Clubs, and Reviews.</li>
+        </ul>
+    </div>
+
+    <div class="about-section">
+        <h3>5. Major Functionalities</h3>
+        <ul>
+            <li><strong>Secure User Authentication:</strong> Sign up and login system with encrypted passwords and JWT tokens.</li>
+            <li><strong>Anime Discovery Dashboard:</strong> Browse popular and recently added anime fetched directly from the database.</li>
+            <li><strong>Personalized Watchlist:</strong> Add shows to a watchlist, update episode progress in real-time, and automatically mark shows as "Completed".</li>
+            <li><strong>Community Clubs & Polls:</strong> Join interest-based clubs and participate in community polls.</li>
+            <li><strong>Analytics:</strong> A dedicated page tracking total anime watched, completion rates, and total episodes consumed.</li>
+            <li><strong>Admin Panel:</strong> Manage users and dynamically delete or update shows.</li>
+        </ul>
+    </div>
+
+    <div class="about-section">
+        <h3>6. Challenges Faced and Solutions</h3>
+        <ul>
+            <li><strong>Challenge:</strong> Designing a highly responsive, premium UI from scratch without heavy frameworks like React or Tailwind.<br>
+            <strong>Solution:</strong> Implemented a modular CSS structure utilizing CSS variables, Grid, and Backdrop-filter to achieve a stunning glassmorphism effect that is completely custom.</li>
+            <li><strong>Challenge:</strong> Ensuring seamless asynchronous state management across multiple HTML pages.<br>
+            <strong>Solution:</strong> Utilized localized API fetching combined with browser LocalStorage to maintain a persistent user session across the platform securely.</li>
+        </ul>
+    </div>
+
+    <div class="about-section">
+        <h3>7. Final Output / Results</h3>
+        <p>The final product is a fully functional, highly responsive, and aesthetically pleasing anime tracking platform. It successfully handles dynamic user data, authenticates safely, processes real-time episode progress, and achieves the exact requirements of a robust, modern full-stack application.</p>
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

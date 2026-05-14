@@ -1,39 +1,64 @@
 <!DOCTYPE html>
 <html>
-
 <head>
-<title>Home</title>
+<title>Home - AniTrack</title>
 <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
 </head>
-
 <body>
 
 <nav class="navbar">
-
-<div class="logo">AniTrack</div>
-
-<ul>
-<li><a href="home.html">Home</a></li>
-<li><a href="dashboard.html">Dashboard</a></li>
-<li><a href="watchlist.html">Watchlist</a></li>
-<li><a href="clubs.html">Clubs</a></li>
-<li><a href="analytics.html">Analytics</a></li>
-<button onclick="toggleTheme()">Theme</button>
-</ul>
-
-<div id="authArea"></div>
-
+  <div class="logo">AniTrack</div>
+  <ul>
+    <!-- Injected by loadNavbar() -->
+  </ul>
+  <div id="authArea" class="auth-area"></div>
 </nav>
 
+<div class="hero">
+    <div class="hero-content">
+        <h1 style="font-size: 48px; color: var(--accent); text-shadow: 0 0 20px rgba(156, 27, 27, 0.4); margin-bottom: 15px;">Dedicate Your Hearts</h1>
+        <p style="font-size: 18px; color: var(--text-muted); margin-bottom: 30px; max-width: 600px;">Join the Scout Regiment. Track the Titans, share your intel, and survive the rumbling.</p>
+        <button onclick="document.getElementById('animeGrid').scrollIntoView({behavior: 'smooth'})" style="padding: 15px 30px; font-size: 18px;">Explore Intel</button>
+    </div>
+</div>
+
 <div class="container">
+  <h2>Catalog & Discovery</h2>
 
-<h2>Popular Anime</h2>
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search intel...">
+    <select id="typeFilter">
+      <option value="All">All Types</option>
+      <option value="TV">TV</option>
+      <option value="Movie">Movie</option>
+      <option value="OVA">OVA</option>
+    </select>
+    <select id="statusFilter">
+      <option value="All">All Status</option>
+      <option value="AIRING">Airing</option>
+      <option value="COMPLETED">Completed</option>
+      <option value="UPCOMING">Upcoming</option>
+    </select>
+    <select id="genreFilter">
+      <option value="All">All Genres</option>
+      <option value="Action">Action</option>
+      <option value="Adventure">Adventure</option>
+      <option value="Comedy">Comedy</option>
+      <option value="Drama">Drama</option>
+      <option value="Fantasy">Fantasy</option>
+      <option value="Sci-Fi">Sci-Fi</option>
+    </select>
+    <button onclick="searchAnimeFilters()" class="btn-primary">Search</button>
+  </div>
 
-<div id="animeGrid" class="grid"></div>
+  <div id="animeGrid" class="grid"></div>
 
+  <div class="pagination" id="paginationArea">
+    <!-- Pages 1, 2, ... -->
+  </div>
 </div>
 
 <script src="js/app.js"></script>
-
 </body>
 </html>

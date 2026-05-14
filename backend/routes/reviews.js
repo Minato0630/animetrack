@@ -12,6 +12,10 @@ router.post("/add",async(req,res)=>{
  res.json({msg:"review added"})
 
 })
+router.get("/user/:user", async(req,res)=>{
+ const reviews=await Review.find({user:req.params.user})
+ res.json(reviews)
+})
 
 router.get("/:showId",async(req,res)=>{
 
